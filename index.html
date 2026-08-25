@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CALCULUS QUEST</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+body { min-height:100vh; background:linear-gradient(160deg,#0f0c29,#302b63,#24243e); color:#fff; display:flex; justify-content:center; padding:20px; }
+#app { width:100%; max-width:820px; }
+.pantalla { display:none; animation:aparecer .4s ease; }
+.pantalla.activa { display:block; }
+@keyframes aparecer { from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none} }
+@keyframes temblor { 0%,100%{transform:none} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+@keyframes pulso { 50%{transform:scale(1.06)} }
+.titulo-juego { text-align:center; font-size:52px; font-weight:900; letter-spacing:2px; margin-top:60px;
+  background:linear-gradient(90deg,#00e5ff,#b388ff,#ff80ab); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.subtitulo { text-align:center; font-size:18px; color:#cfd8dc; margin:14px 0 40px; }
+.btn { display:inline-block; border:none; cursor:pointer; border-radius:14px; font-weight:700; font-size:18px;
+  padding:14px 30px; margin:6px; transition:.15s; color:#fff; background:linear-gradient(135deg,#7c4dff,#448aff);
+  box-shadow:0 4px 16px rgba(124,77,255,.45); }
+.btn:hover { transform:translateY(-2px) scale(1.02); filter:brightness(1.12); }
+.btn.verde { background:linear-gradient(135deg,#00c853,#64dd17); }
+.btn.gris { background:#546e7a; box-shadow:none; }
+.centro { text-align:center; }
+.hud { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:18px; }
+.chip { background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.15); border-radius:999px;
+  padding:8px 18px; font-size:15px; font-weight:600; }
+.tarjeta { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:20px;
+  padding:26px; box-shadow:0 8px 32px rgba(0,0,0,.35); }
+.mundos { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:22px; }
+.mundo { position:relative; border-radius:18px; padding:22px 18px; cursor:pointer; transition:.15s;
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.16); }
+.mundo:hover:not(.bloqueado) { transform:translateY(-4px); border-color:#00e5ff; box-shadow:0 0 22px rgba(0,229,255,.25); }
+.mundo.bloqueado { opacity:.42; cursor:not-allowed; filter:grayscale(.7); }
+.mundo .icono { font-size:40px; }
+.mundo h3 { margin:8px 0 4px; font-size:19px; }
+.mundo p { font-size:13px; color:#b0bec5; }
+.insignia { position:absolute; top:10px; right:12px; font-size:22px; }
+.pregunta-num { color:#90caf9; font-weight:700; letter-spacing:1px; font-size:14px; }
+.texto-pregunta { font-size:21px; font-weight:700; line-height:1.45; margin:14px 0 20px; }
+.opcion { display:block; width:100%; text-align:left; background:rgba(255,255,255,.08);
+  border:2px solid rgba(255,255,255,.15); border-radius:12px; color:#fff; font-size:16px;
+  padding:13px 16px; margin-bottom:10px; cursor:pointer; transition:.13s; }
+.opcion:hover:not(:disabled) { border-color:#00e5ff; background:rgba(0,229,255,.10); transform:translateX(5px); }
+.opcion.correcta { background:rgba(0,200,83,.28); border-color:#00e676; animation:pulso .4s; }
+.opcion.incorrecta { background:rgba(213,0,0,.25); border-color:#ff5252; animation:temblor .35s; }
+.feedback { border-radius:12px; padding:13px 16px; font-weight:700; margin-top:6px; display:none; }
+.feedback.ok { display:block; background:rgba(0,200,83,.18); border:1px solid #00e676; }
+.feedback.mal { display:block; background:rgba(213,0,0,.16); border:1px solid #ff5252; }
+.corazones { font-size:20px; letter-spacing:3px; }
+.pergamino h2 { color:#ffe57f; margin-bottom:12px; }
+.pergamino li { margin:9px 0 9px 20px; line-height:1.5; color:#e3f2fd; font-size:15.5px; }
+.resultado-grande { font-size:56px; text-align:center; margin:18px 0; }
+.medalla-nueva { text-align:center; font-size:22px; color:#ffe57f; font-weight:800; margin:12px 0; animation:pulso .6s; }
+.progreso-linea { font-size:13px; color:#90a4ae; margin-top:6px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+<div id="p-inicio" class="pantalla activa">
+  <div class="titulo-juego">CALCULUS QUEST</div>
+  <div class="subtitulo">Conquista los 4 reinos del Cálculo Multivariado<br>Gana XP, medallas y derrota a los Jefes</div>
+  <div class="centro">
+    <button class="btn verde" onclick="iniciar()">▶ AVENTURA</button>
+    <button class="btn gris" onclick="borrarProgreso()">🗑 Reiniciar progreso</button>
+    <div id="saludo-guardado" class="progreso-linea" style="margin-top:18px"></div>
+  </div>
+</div>
+
+<div id="p-mapa" class="pantalla">
+  <div class="hud">
+    <span class="chip">⭐ XP: <b id="hud-xp">0</b></span>
+    <span class="chip">🏅 Medallas: <b id="hud-medallas">0/5</b></span>
+    <span class="chip">🔥 Racha máx: <b id="hud-racha">0</b></span>
+  </div>
+  <h2 class="centro" style="margin-bottom:6px">🗺 Mapa de Reinos</h2>
+  <p class="centro progreso-linea">Supera un reino para desbloquear el siguiente</p>
+  <div class="mundos" id="lista-mundos"></div>
+  <div class="centro" style="margin-top:16px">
+    <button class="btn verde" onclick="abrirAcademia()">📚 Academia</button>
+    <button class="btn" onclick="abrirFlash()">⚡ Relampago</button>
+    <button class="btn" onclick="abrirMemoria()">🧩 Memoria</button>
+  </div>
+</div>
+
+<div id="p-pergamino" class="pantalla">
+  <div class="tarjeta pergamino">
+    <h2 id="pergamino-titulo"></h2>
+    <ul id="pergamino-contenido"></ul>
+    <div class="centro" style="margin-top:16px">
+      <button class="btn verde" onclick="empezarBatalla()">⚔ ¡A la batalla!</button>
+      <button class="btn gris" onclick="mostrar('p-mapa')">← Volver</button>
+    </div>
+  </div>
+</div>
+
+<div id="p-batalla" class="pantalla">
+  <div class="hud">
+    <span class="chip corazones" id="hud-hp"></span>
+    <span class="chip">⭐ <b id="bat-xp">0</b></span>
+    <span class="chip" id="bat-racha">🔥 x0</span>
+  </div>
+  <div class="tarjeta">
+    <div class="pregunta-num" id="preg-progreso"></div>
+    <div class="texto-pregunta" id="preg-texto"></div>
+    <div id="opciones"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="centro" style="margin-top:14px">
+      <button class="btn" id="btn-siguiente" style="display:none" onclick="siguiente()">Siguiente ➜</button>
+    </div>
+  </div>
+</div>
+
+<div id="p-fin" class="pantalla">
+  <div class="tarjeta centro" style="padding:44px">
+    <div class="resultado-grande" id="fin-icono"></div>
+    <h2 id="fin-titulo"></h2>
+    <p id="fin-detalle" style="color:#b0bec5;margin:12px 0"></p>
+    <div class="medalla-nueva" id="fin-medalla" style="display:none"></div>
+    <div style="margin-top:20px">
+      <button class="btn verde" id="btn-fin-1" onclick="accionFin1()">Continuar</button>
+      <button class="btn gris" onclick="mostrar('p-mapa')">🗺 Al mapa</button>
+    </div>
+  </div>
+</div>
+
+<div id="p-victoria" class="pantalla">
+  <div class="tarjeta centro" style="padding:50px">
+    <div class="resultado-grande">👑🏆</div>
+    <h1>¡MAESTRO DEL CÁLCULO!</h1>
+    <p style="margin:16px 0;color:#b0bec5">Conquistaste los 4 reinos y al Dragón ∇.<br>Listo para el examen real 💪</p>
+    <div class="medalla-nueva">⭐ XP final: <span id="xp-final"></span></div>
+    <button class="btn verde" onclick="mostrar('p-mapa')">🗺 Seguir repasando</button>
+  </div>
+</div>
+
+</div>
+
+<div id="p-extra" class="pantalla">
+  <div id="extra-contenido"></div>
+</div>
+
+<script src="cq_datos1.js"></script>
+<script src="cq_les1.js"></script>
+<script src="cq_les2.js"></script>
+<script src="cq_les3.js"></script>
+<script src="cq_les4.js"></script>
+<script src="cq_les5.js"></script>
+<script src="cq_academia.js"></script>
+<script src="cq_flashdata.js"></script>
+<script src="cq_flash.js"></script>
+<script src="cq_memdata.js"></script>
+<script src="cq_memoria.js"></script>
+<script src="cq_juego.js"></script>
+<script src="cq_batalla.js"></script>
+<script src="cq_resp.js"></script>
+<script src="cq_fin.js"></script>
+<script src="cq_datos1.js"></script>
+<script src="cq_m3.js"></script>
+<script src="cq_m4.js"></script>
+<script src="cq_m5.js"></script>
+<script src="cq_juego.js"></script>
+<script src="cq_batalla.js"></script>
+<script src="cq_resp.js"></script>
+<script src="cq_fin.js"></script>
+</body>
+</html>

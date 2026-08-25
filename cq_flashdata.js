@@ -1,0 +1,20 @@
+window.FLASH = [
+  ["Si u punto v = 0, los vectores son perpendiculares", true],
+  ["|u cruz v| siempre es mayor que cero", false],
+  ["El gradiente apunta al maximo crecimiento", true],
+  ["En polares dA = dr dt sin ninguna r extra", false],
+  ["div F es un vector", false],
+  ["curl F es un escalar", false],
+  ["Un campo conservativo tiene curl distinto de cero", false],
+  ["La doble integral de 1 dA sobre una region da su area", true],
+  ["En esfericas el dV lleva rho^2 sen(fi)", true],
+  ["GREEN conecta una linea cerrada con una integral doble", true],
+  ["El punto silla cumple D > 0", false],
+  ["Lagrange resuelve grad f = lambda grad g", true],
+  ["i cruz j = -k", false],
+  ["Una recta en 3D se escribe r(t) = r0 + t*d", true],
+  ["El volumen de la bola de radio R es (4/3) pi R^3", true],
+  ["Para la derivada direccional no hace falta normalizar", false],
+  ["El plano x+2y+3z=6 tiene normal (1,2,3)", true],
+  ["fxx*fyy-(fxy)^2 > 0 con fxx>0 indica maximo", false]
+];
