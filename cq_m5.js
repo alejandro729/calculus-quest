@@ -16,6 +16,8 @@ window.MUNDOS_C = [
     { q: "Si \\(D<0\\) en un punto crítico hay...", ops: ["Punto silla", "Máximo", "Mínimo", "Nada"], ok: 0, x: "\\(D=f_{xx}f_{yy}-(f_{xy})^2<0\\) → la superficie se curva distinto por dirección → silla." },
     { q: "Circulación en curva CERRADA de campo conservativo:", ops: ["0", "Positiva", "Máxima", "Indefinida"], ok: 0, x: "En curva cerrada los extremos coinciden: \\(f(A)-f(A)=0\\)." },
     { q: "En cilíndricas NUNCA olvidas...", ops: ["El factor \\(r\\)", "Elevar al cubo", "Cambiar \\(z\\) por \\(x\\)", "Integrar \\(\\theta\\) primero"], ok: 0, x: "\\(dV=r\\,dz\\,dr\\,d\\theta\\). La \\(r\\) es el mismo factor de polares; olvidarla invalida el volumen." },
+    { q: "\\(\\operatorname{curl} F\\) de \\(F=(yz,\\,xz,\\,xy)\\):", ops: ["\\((0,0,0)\\)", "\\((1,1,1)\\)", "\\((y,x,z)\\)", "\\((0,1,1)\\)"], ok: 0, x: "\\(\\operatorname{curl} F=(R_y-Q_z,\\,P_z-R_x,\\,Q_x-P_y)=(x-x,\\,y-y,\\,z-z)=0\\). Es \\(\\nabla(xyz)\\): campo conservativo." },
+    { q: "Vector tangente \\(r'(t)\\) de la hélice \\(r(t)=(\\cos 2t,\\,\\sin 2t,\\,t)\\):", ops: ["\\((-2\\sin2t,\\,2\\cos2t,\\,1)\\)", "\\((\\sin2t,\\cos2t,1)\\)", "\\((-\\sin2t,\\cos2t,1)\\)", "\\((-2\\cos2t,\\,2\\sin2t,\\,1)\\)"], ok: 0, x: "Deriva componente a componente: \\(x'=-2\\sin2t\\), \\(y'=2\\cos2t\\), \\(z'=1\\)." },
     { q: "👑 JEFE FINAL: Orden correcto del curso:", ops: ["Vectores, derivadas, integrales, vectorial", "Integrales primero", "Vectorial primero", "Es aleatorio"], ok: 0, x: "Primero la herramienta (vectores), luego derivadas y gradiente, luego integrales multidimensionales y al final los teoremas que conectan todo." }
   ]
 }
