@@ -13,6 +13,30 @@ function cargar() {
   if (!estado || !Array.isArray(estado.hechos)) estado = { xp: 0, rachaMax: 0, hechos: [] };
 }
 
+function cargarFallos() {
+  try { return JSON.parse(localStorage.getItem("cq_fallos")) || []; }
+  catch (e) { return []; }
+}
+
+function guardarFallos(f) {
+  localStorage.setItem("cq_fallos", JSON.stringify(f));
+}
+
+function anotarFallo(q) {
+  const f = cargarFallos();
+  if (!f.includes(q)) { f.push(q); guardarFallos(f); }
+}
+
+function limpiarFallo(q) {
+  const f = cargarFallos().filter(function (x) { return x !== q; });
+  guardarFallos(f);
+}
+
+function reMj(scope) {
+  if (window.MathJax && window.MathJax.typesetPromise)
+    window.MathJax.typesetPromise(scope ? [scope] : undefined)["catch"](function () {});
+}
+
 function guardar() {
   localStorage.setItem("cq", JSON.stringify(estado));
 }
@@ -42,6 +66,12 @@ function pintarMapa() {
   document.getElementById("hud-xp").textContent = estado.xp;
   document.getElementById("hud-medallas").textContent = estado.hechos.length + "/" + MUNDOS.length;
   document.getElementById("hud-racha").textContent = estado.rachaMax;
+  const rb = document.getElementById("repaso-btn");
+  if (rb) {
+    const nf = cargarFallos().length;
+    rb.style.display = nf ? "inline-block" : "none";
+    rb.textContent = "🔄 Repasar fallos (" + nf + ")";
+  }
   const c = document.getElementById("lista-mundos");
   c.innerHTML = "";
   MUNDOS.forEach((m, i) => {

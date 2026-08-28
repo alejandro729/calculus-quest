@@ -2,6 +2,7 @@ function extra(html) {
   document.getElementById("extra-contenido").innerHTML =
     '<div class="tarjeta">' + html + "</div>";
   mostrar("p-extra");
+  reMj("#extra-contenido");
 }
 
 function cargarLes() {
@@ -76,7 +77,7 @@ function practicarLeccion() {
       const t = ops[i]; ops[i] = ops[j]; ops[j] = t;
     }
     const ok = pp.ok !== undefined ? ops.indexOf(pp.ops[pp.ok]) : ops.indexOf(pp.c);
-    return { q: pp.q, ops: ops, ok: ok };
+    return { q: pp.q, x: pp.x, ops: ops, ok: ok };
   });
   cfgPrac = { pregs: base, idx: 0, score: 0 };
   pintarPrac();
@@ -94,11 +95,13 @@ function pintarPrac() {
     h += "<button class='opcion' onclick='respPrac(" + k + ")'>" + op + "</button>";
   });
   h += "<div class='feedback' id='prac-feedback'></div>" +
+    "<div class='explica' id='prac-explica'></div>" +
     "<div class='centro' style='margin-top:12px'>" +
     "<button class='btn' id='prac-siguiente' style='display:none' onclick='sigPrac()'>Siguiente ➜</button> " +
     "<button class='btn gris' onclick='pintarPagina()'>← Volver a la leccion</button></div>";
   extra(h);
   P.bloq = false;
+  reMj("#extra-contenido");
 }
 
 function respPrac(k) {
@@ -110,16 +113,20 @@ function respPrac(k) {
   btns.forEach(function (b) { b.disabled = true; });
   btns[p.ok].classList.add("correcta");
   const fb = document.getElementById("prac-feedback");
+  const exd = document.getElementById("prac-explica");
   if (k === p.ok) {
     btns[k].classList.add("correcta");
     fb.className = "feedback ok";
     fb.textContent = "Correcto!";
     P.score++;
+    limpiarFallo(p.q);
   } else {
     btns[k].classList.add("incorrecta");
     fb.className = "feedback mal";
-    fb.textContent = "Incorrecto. La correcta esta resaltada";
+    fb.textContent = "Incorrecto. Lee la explicacion";
+    anotarFallo(p.q);
   }
+  if (exd && p.x) { exd.textContent = "🎯 " + p.x; exd.className = "explica ver"; }
   document.getElementById("prac-siguiente").style.display = "inline-block";
 }
 

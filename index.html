@@ -47,6 +47,10 @@ body { min-height:100vh; background:linear-gradient(160deg,#0f0c29,#302b63,#2424
 .feedback { border-radius:12px; padding:13px 16px; font-weight:700; margin-top:6px; display:none; }
 .feedback.ok { display:block; background:rgba(0,200,83,.18); border:1px solid #00e676; }
 .feedback.mal { display:block; background:rgba(213,0,0,.16); border:1px solid #ff5252; }
+.explica { margin-top:10px; padding:13px 15px; border-radius:12px; font-size:15px; line-height:1.55; color:#e0f7fa;
+  background:rgba(0,229,255,.07); border:1px solid rgba(0,229,255,.3); display:none; }
+.explica.ver { display:block; }
+.mjx-container { color:#fff; }
 .corazones { font-size:20px; letter-spacing:3px; }
 .pergamino h2 { color:#ffe57f; margin-bottom:12px; }
 .pergamino li { margin:9px 0 9px 20px; line-height:1.5; color:#e3f2fd; font-size:15.5px; }
@@ -54,6 +58,7 @@ body { min-height:100vh; background:linear-gradient(160deg,#0f0c29,#302b63,#2424
 .medalla-nueva { text-align:center; font-size:22px; color:#ffe57f; font-weight:800; margin:12px 0; animation:pulso .6s; }
 .progreso-linea { font-size:13px; color:#90a4ae; margin-top:6px; }
 </style>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
 <div id="app">
@@ -82,6 +87,10 @@ body { min-height:100vh; background:linear-gradient(160deg,#0f0c29,#302b63,#2424
     <button class="btn" onclick="abrirFlash()">⚡ Relampago</button>
     <button class="btn" onclick="abrirMemoria()">🧩 Memoria</button>
     <button class="btn" onclick="abrirExamen()">📝 Examen</button>
+    <button class="btn" onclick="abrirPractica()">🎯 Practica</button>
+  </div>
+  <div class="centro" style="margin-top:14px">
+    <button id="repaso-btn" class="btn" onclick="abrirRepaso()" style="display:none"></button>
   </div>
 </div>
 
@@ -107,6 +116,7 @@ body { min-height:100vh; background:linear-gradient(160deg,#0f0c29,#302b63,#2424
     <div class="texto-pregunta" id="preg-texto"></div>
     <div id="opciones"></div>
     <div class="feedback" id="feedback"></div>
+    <div class="explica" id="explica"></div>
     <div class="centro" style="margin-top:14px">
       <button class="btn" id="btn-siguiente" style="display:none" onclick="siguiente()">Siguiente ➜</button>
     </div>
@@ -165,6 +175,8 @@ body { min-height:100vh; background:linear-gradient(160deg,#0f0c29,#302b63,#2424
 <script src="cq_batalla.js"></script>
 <script src="cq_resp.js"></script>
 <script src="cq_fin.js"></script>
+<script src="cq_repaso.js"></script>
+<script src="cq_practica.js"></script>
 <script src="cq_examen.js"></script>
 </body>
 </html>

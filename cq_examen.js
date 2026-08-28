@@ -19,7 +19,7 @@ function construirPregEx(p) {
     const t = ops[i]; ops[i] = ops[j]; ops[j] = t;
   }
   const ok = p.ok !== undefined ? ops.indexOf(p.ops[p.ok]) : ops.indexOf(p.c);
-  return { q: p.q, ops: ops, ok: ok };
+  return { q: p.q, x: p.x, ops: ops, ok: ok };
 }
 
 function arrancarExamen() {
@@ -53,9 +53,11 @@ function pintarPreguntaEx() {
     h += "<button class='opcion' onclick='respEx(" + k + ")'>" + op + "</button>";
   });
   h += "<div class='feedback' id='ex-feedback'></div>" +
+    "<div class='explica' id='ex-explica'></div>" +
     "<div class='centro' style='margin-top:12px'>" +
     "<button class='btn' id='ex-siguiente' style='display:none' onclick='sigEx()'>Siguiente ➜</button></div>";
   extra(h);
+  reMj("#extra-contenido");
   ex.timer = setInterval(function () {
     ex.t--;
     const el = document.getElementById("ex-tiempo");
@@ -76,19 +78,24 @@ function respEx(k) {
   btns.forEach(function (b) { b.disabled = true; });
   btns[p.ok].classList.add("correcta");
   const fb = document.getElementById("ex-feedback");
+  const exd = document.getElementById("ex-explica");
   if (k === -1) {
     fb.className = "feedback mal";
     fb.textContent = "⏰ Se acabo el tiempo";
+    anotarFallo(p.q);
   } else if (k === p.ok) {
     btns[k].classList.add("correcta");
     fb.className = "feedback ok";
     fb.textContent = "Correcto!";
     ex.score++;
+    limpiarFallo(p.q);
   } else {
     btns[k].classList.add("incorrecta");
     fb.className = "feedback mal";
-    fb.textContent = "Incorrecto. La correcta esta resaltada";
+    fb.textContent = "Incorrecto. Lei la explicacion";
+    anotarFallo(p.q);
   }
+  if (exd && p.x) { exd.textContent = "🎯 " + p.x; exd.className = "explica ver"; }
   document.getElementById("ex-siguiente").style.display = "inline-block";
 }
 

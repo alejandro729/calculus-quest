@@ -4,19 +4,19 @@ window.MUNDOS_C = [
   icono: "🐉",
   jefe: "Dragón Final (repaso total)",
   teoria: [
-    "Repaso rapido de TODO antes del jefe final",
-    "Vectores: punto = angulos, cruz = area y perpendicular",
-    "Gradiente apunta al maximo crecimiento; D<0 punto silla",
-    "Polares/cilindricas llevan r; esfericas rho^2 sen(fi)",
-    "Conservativo: curl 0, solo extremos, circulacion 0"
+    "Repaso rápido de TODO antes del jefe final",
+    "Vectores: \\(u\\cdot v\\) = ángulos, \\(u\\times v\\) = área y perpendicular",
+    "Gradiente apunta al máximo crecimiento; \\(D<0\\) punto silla",
+    "Polares/cilíndricas llevan \\(r\\); esféricas \\(\\rho^2\\sin\\phi\\)",
+    "Conservativo: \\(\\operatorname{curl} F=0\\), solo extremos, circulación 0"
   ],
   preguntas: [
-    { q: "u=(2,-1,3), v=(1,1,1): u punto v =", c: "4", o: ["6", "0", "2"] },
-    { q: "grad(x*y*z) =", c: "(yz, xz, xy)", o: ["(x,y,z)", "(yz,yz,xy)", "(xy,z,z)"] },
-    { q: "Si D < 0 en un punto critico hay...", c: "Punto silla", o: ["Maximo", "Minimo", "Nada"] },
-    { q: "Circulacion en curva CERRADA de campo conservativo:", c: "0", o: ["Positiva", "Maxima", "Indefinida"] },
-    { q: "En cilindricas NUNCA olvidas...", c: "El factor r", o: ["Elevar al cubo", "Cambiar z por x", "Integrar t primero"] },
-    { q: "👑 JEFE FINAL: Orden correcto del curso:", c: "Vectores, derivadas, integrales, vectorial", o: ["Integrales primero", "Vectorial primero", "Es aleatorio"] }
+    { q: "\\(u=(2,-1,3)\\), \\(v=(1,1,1)\\): \\(u\\cdot v=\\)", ops: ["4", "6", "0", "2"], ok: 0, x: "\\(2(1)+(-1)(1)+3(1)=2-1+3=4\\)." },
+    { q: "\\(\\nabla(xyz)=\\)", ops: ["\\((yz,\\,xz,\\,xy)\\)", "\\((x,y,z)\\)", "\\((yz,yz,xy)\\)", "\\((xy,z,z)\\)"], ok: 0, x: "Parcial en x: \\(yz\\) (y,z constantes); en y: \\(xz\\); en z: \\(xy\\)." },
+    { q: "Si \\(D<0\\) en un punto crítico hay...", ops: ["Punto silla", "Máximo", "Mínimo", "Nada"], ok: 0, x: "\\(D=f_{xx}f_{yy}-(f_{xy})^2<0\\) → la superficie se curva distinto por dirección → silla." },
+    { q: "Circulación en curva CERRADA de campo conservativo:", ops: ["0", "Positiva", "Máxima", "Indefinida"], ok: 0, x: "En curva cerrada los extremos coinciden: \\(f(A)-f(A)=0\\)." },
+    { q: "En cilíndricas NUNCA olvidas...", ops: ["El factor \\(r\\)", "Elevar al cubo", "Cambiar \\(z\\) por \\(x\\)", "Integrar \\(\\theta\\) primero"], ok: 0, x: "\\(dV=r\\,dz\\,dr\\,d\\theta\\). La \\(r\\) es el mismo factor de polares; olvidarla invalida el volumen." },
+    { q: "👑 JEFE FINAL: Orden correcto del curso:", ops: ["Vectores, derivadas, integrales, vectorial", "Integrales primero", "Vectorial primero", "Es aleatorio"], ok: 0, x: "Primero la herramienta (vectores), luego derivadas y gradiente, luego integrales multidimensionales y al final los teoremas que conectan todo." }
   ]
 }
 ];

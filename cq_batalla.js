@@ -18,7 +18,7 @@ function empezarBatalla() {
       const t = ops[i]; ops[i] = ops[j]; ops[j] = t;
     }
     const ok = p.ok !== undefined ? ops.indexOf(p.ops[p.ok]) : ops.indexOf(p.c);
-    return { q: p.q, ops: ops, ok: ok };
+    return { q: p.q, ops: ops, ok: ok, x: p.x };
   });
   pintarPregunta();
   mostrar("p-batalla");
@@ -44,4 +44,5 @@ function pintarPregunta() {
     c.appendChild(b);
   });
   document.getElementById("btn-siguiente").style.display = "none";
+  reMj("#p-batalla");
 }
