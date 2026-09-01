@@ -79,7 +79,7 @@ function respPractica(k) {
     fb.className = "feedback mal";
     fb.textContent = "Incorrecto. Lee la explicacion";
   }
-  if (exd && p.x) { exd.textContent = "🎯 " + p.x; exd.className = "explica ver"; }
+  if (exd && p.x) { exd.innerHTML = "🎯 " + p.x; exd.className = "explica ver"; }
   document.getElementById("pra-siguiente").style.display = "inline-block";
   reMj("#extra-contenido");
 }

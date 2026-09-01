@@ -32,14 +32,14 @@ function pintarPregunta() {
   document.getElementById("bat-racha").textContent = "🔥 x" + cfg.racha;
   document.getElementById("preg-progreso").textContent =
     "PREGUNTA " + (cfg.idx + 1) + " / " + cfg.pregs.length;
-  document.getElementById("preg-texto").textContent = p.q;
+  document.getElementById("preg-texto").innerHTML = p.q;
   document.getElementById("feedback").className = "feedback";
   const c = document.getElementById("opciones");
   c.innerHTML = "";
   p.ops.forEach((op, k) => {
     const b = document.createElement("button");
     b.className = "opcion";
-    b.textContent = op;
+    b.innerHTML = op;
     b.onclick = function () { responder(k); };
     c.appendChild(b);
   });

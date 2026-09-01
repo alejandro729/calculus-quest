@@ -95,7 +95,7 @@ function respEx(k) {
     fb.textContent = "Incorrecto. Lei la explicacion";
     anotarFallo(p.q);
   }
-  if (exd && p.x) { exd.textContent = "🎯 " + p.x; exd.className = "explica ver"; }
+  if (exd && p.x) { exd.innerHTML = "🎯 " + p.x; exd.className = "explica ver"; }
   document.getElementById("ex-siguiente").style.display = "inline-block";
 }
 

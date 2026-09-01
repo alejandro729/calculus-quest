@@ -82,7 +82,7 @@ function respRepaso(k) {
     fb.className = "feedback mal";
     fb.textContent = "Aun no. Revisa la explicacion y repitela.";
   }
-  if (exd && p.x) { exd.textContent = "🎯 " + p.x; exd.className = "explica ver"; }
+  if (exd && p.x) { exd.innerHTML = "🎯 " + p.x; exd.className = "explica ver"; }
   document.getElementById("rep-siguiente").style.display = "inline-block";
   reMj("#extra-contenido");
 }

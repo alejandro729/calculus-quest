@@ -20,7 +20,7 @@ function responder(k) {
     cfg.hp--; cfg.racha = 0;
   }
   if (ex && p.x) {
-    ex.textContent = "🎯 " + p.x;
+    ex.innerHTML = "🎯 " + p.x;
     ex.className = "explica ver";
   }
   guardar();
